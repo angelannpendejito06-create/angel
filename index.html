@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8edf0">
+<title>VICTORIA'S SECRET | Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#e9bdca;
+  --light:#f8edf0;
+  --rose:#a65c75;
+  --dark:#21171b;
+  --white:#fffaf9;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 18px;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:#21171b;
+}
+
+.background {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(25,10,17,.88),rgba(25,10,17,.42)),
+    url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+  animation:zoom 15s ease-in-out infinite alternate;
+}
+
+.container {
+  width:100%;
+  max-width:1000px;
+  min-height:620px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--white);
+  box-shadow:0 30px 90px rgba(0,0,0,.35);
+  overflow:hidden;
+  animation:appear 1s ease both;
+}
+
+.brand-panel {
+  padding:55px 45px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  color:white;
+  background:
+    linear-gradient(rgba(35,15,25,.45),rgba(35,15,25,.85)),
+    url('https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=1100&q=85')
+    center/cover;
+}
+
+.logo {
+  font:500 23px 'Cormorant Garamond',serif;
+  letter-spacing:5px;
+}
+
+.brand-text h1 {
+  font:300 clamp(55px,6vw,82px)/.9 'Cormorant Garamond',serif;
+  margin-bottom:25px;
+}
+
+.brand-text h1 em {
+  color:var(--pink);
+}
+
+.brand-text p {
+  font-size:12px;
+  line-height:2;
+  max-width:290px;
+  color:#eadde1;
+}
+
+.brand-bottom {
+  font:italic 20px 'Cormorant Garamond',serif;
+  color:var(--pink);
+}
+
+.form-panel {
+  padding:55px 50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.form-header {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.eyebrow {
+  color:var(--rose);
+  font-size:9px;
+  letter-spacing:4px;
+  margin-bottom:13px;
+}
+
+.form-header h2 {
+  font:400 48px 'Cormorant Garamond',serif;
+}
+
+.form-header p {
+  color:#88777d;
+  font-size:11px;
+  margin-top:9px;
+}
+
+#authForm {
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.field label {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#6e5960;
+}
+
+.field input {
+  width:100%;
+  padding:14px;
+  border:1px solid #e4cfd6;
+  background:#fff;
+  outline:none;
+  font-family:inherit;
+  font-size:12px;
+  transition:.3s;
+}
+
+.field input:focus {
+  border-color:var(--rose);
+  box-shadow:0 0 0 3px rgba(166,92,117,.08);
+}
+
+.password-wrap {
+  position:relative;
+}
+
+.password-wrap input {
+  padding-right:65px;
+}
+
+.toggle-password {
+  position:absolute;
+  right:13px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:var(--rose);
+  font-size:9px;
+  cursor:pointer;
+}
+
+.primary-btn {
+  width:100%;
+  padding:16px;
+  margin-top:7px;
+  border:1px solid var(--rose);
+  background:var(--rose);
+  color:white;
+  font-family:inherit;
+  font-size:10px;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  background:var(--dark);
+  border-color:var(--dark);
+  transform:translateY(-2px);
+}
+
+.primary-btn:disabled,
+.google-btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.divider {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:20px 0;
+  color:#a18c93;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.divider::before,
+.divider::after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:#eadce1;
+}
+
+.google-btn {
+  width:100%;
+  padding:14px;
+  background:white;
+  border:1px solid #dfcbd2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  font-family:inherit;
+  font-size:11px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.google-btn:hover {
+  background:#f9edf1;
+  border-color:var(--rose);
+}
+
+.google-icon {
+  font-weight:700;
+  font-size:16px;
+  color:#4285f4;
+}
+
+.switch-text {
+  margin-top:24px;
+  text-align:center;
+  font-size:11px;
+  color:#89777d;
+}
+
+.switch-text button {
+  border:0;
+  background:none;
+  color:var(--rose);
+  font-weight:600;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.message {
+  display:none;
+  padding:11px;
+  margin-top:14px;
+  font-size:11px;
+  text-align:center;
+  line-height:1.6;
+}
+
+.message.show {
+  display:block;
+}
+
+.message.error {
+  background:#fce8e8;
+  color:#a52d39;
+}
+
+.message.success {
+  background:#e8f4eb;
+  color:#287443;
+}
+
+footer {
+  text-align:center;
+  margin-top:25px;
+  font-size:9px;
+  color:#a18c93;
+  letter-spacing:2px;
+}
+
+.hidden {
+  display:none !important;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(30px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes zoom {
+  from {transform:scale(1)}
+  to {transform:scale(1.08)}
+}
+
+@media(max-width:750px) {
+  .container {
+    max-width:450px;
+    grid-template-columns:1fr;
+  }
+
+  .brand-panel {
+    min-height:230px;
+    padding:30px;
+  }
+
+  .brand-text h1 {
+    font-size:52px;
+    margin-top:35px;
+  }
+
+  .brand-bottom {
+    display:none;
+  }
+
+  .form-panel {
+    padding:40px 28px;
+  }
+
+  .form-header h2 {
+    font-size:42px;
+  }
+}
+
+@media(max-width:380px) {
+  .form-panel {
+    padding:35px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<main class="container">
+
+  <section class="brand-panel">
+    <div class="logo">VICTORIA'S SECRET</div>
+
+    <div class="brand-text">
+      <h1>BEYOND<br>THE <em>SCENT.</em></h1>
+      <p>
+        Discover a world of captivating fragrances,
+        timeless elegance, and unforgettable experiences.
+      </p>
+    </div>
+
+    <div class="brand-bottom">
+      A fragrance to remember.
+    </div>
+  </section>
+
+  <section class="form-panel">
+
+    <div class="form-header">
+      <div class="eyebrow">THE VICTORIA'S SECRET EXPERIENCE</div>
+      <h2 id="formTitle">Create Account</h2>
+      <p id="formSubtitle">Join us and discover your signature scent.</p>
+    </div>
+
+    <form id="authForm">
+
+      <div class="field" id="nameField">
+        <label for="name">FULL NAME</label>
+        <input type="text" id="name" placeholder="Enter your full name" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="email">EMAIL ADDRESS</label>
+        <input type="email" id="email" placeholder="Enter your email" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="password">PASSWORD</label>
+        <div class="password-wrap">
+          <input type="password" id="password" placeholder="Enter your password" required minlength="6" autocomplete="new-password">
+          <button type="button" class="toggle-password" id="togglePassword">SHOW</button>
+        </div>
+      </div>
+
+      <button type="submit" class="primary-btn" id="submitBtn">
+        CREATE ACCOUNT
+      </button>
+
+    </form>
+
+    <div class="divider">OR CONTINUE WITH</div>
+
+    <button type="button" class="google-btn" id="googleBtn">
+      <span class="google-icon">G</span>
+      Continue with Google
+    </button>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <div class="switch-text">
+      <span id="switchLabel">Already have an account?</span>
+      <button type="button" id="switchMode">LOGIN</button>
+    </div>
+
+    <footer>THE ART OF BEAUTY · THE ESSENCE OF YOU</footer>
+
+  </section>
+
+</main>
+
+<script type="module" src="./script.js"></script>
+
+</body>
+</html>
